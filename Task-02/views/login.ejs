@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+  </head>
+  <body>
+    <div>
+      <% if (locals.error) { %>
+      <div
+        id="errorBox"
+        style="
+          background: #f8d7da;
+          color: #721c24;
+          padding: 10px;
+          border-radius: 6px;
+          position: relative;
+        "
+      >
+        <span><%= error %></span>
+        <button
+          id="closeError"
+          style="
+            position: absolute;
+            right: 10px;
+            top: 5px;
+            background: none;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+          "
+        >
+          ✖
+        </button>
+      </div>
+      <% } %>
+      <form method="POST" action="/user/login">
+        <label for="userName">Username</label>
+        <input
+          type="text"
+          name="userName"
+          placeholder="username"
+          id="userName"
+        />
+        <label for="pass">password</label>
+        <input type="text" name="password" placeholder="passsword" id="pass" />
+        <button type="submit">signup</button>
+      </form>
+    </div>
+  </body>
+  <script>
+    // Hide error box when ✖ clicked
+    const closeBtn = document.getElementById("closeError");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        document.getElementById("errorBox").style.display = "none";
+      });
+    }
+  </script>
+</html>

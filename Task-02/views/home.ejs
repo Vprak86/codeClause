@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/public/css/home.css" />
+  </head>
+  <body>
+    <h1>Welcome to nanoURL</h1>
+    <div class="form-container">
+      <form method="POST" action="/url">
+        <label for="org">Enter your URL</label>
+        <input
+          type="text"
+          id="org"
+          name="url"
+          placeholder="https://example.com"
+        />
+        <button type="submit">Generate URL</button>
+      </form>
+    </div>
+
+    <div class="result">
+      <% if(locals.id) { %>
+      <h3>Your nanoURL: 
+        <a href="http://localhost:8002/url/<%= id %>">http://localhost:8002/url/<%= id %></a>
+        <img src="<%= qr_code %>" alt="QR Code">
+      </h3>
+      <% } %>
+    </div>
+
+    <div class="table-container">
+      <% if(locals.urls) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>SN</th>
+            <th>nanoURL</th>
+            <th>Original URL</th>
+            <th>Total Clicks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% urls.forEach((url, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= url.shortId %></td>
+            <td><%= url.redirectURL %></td>
+            <td><%= url.visitHistory.length %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+  </body>
+</html>
